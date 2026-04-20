@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Fit Calculator</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b0f19;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  width: 380px;
+  background: #111827;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.6);
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #1f2937;
+  color: white;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg,#22c55e,#16a34a);
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+}
+
+.card {
+  background: #1f2937;
+  padding: 12px;
+  border-radius: 12px;
+  border-left: 4px solid #22c55e;
+}
+
+.small {
+  font-size: 13px;
+  opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h2>🔥 Fit Calculator</h2>
+
+  <input id="kilo" placeholder="Kilo (kg)">
+  <input id="boy" placeholder="Boy (cm)">
+  <input id="yas" placeholder="Yaş">
+
+  <select id="hedef">
+    <option value="ver">Kilo Ver</option>
+    <option value="koru">Koru</option>
+    <option value="al">Kilo Al</option>
+  </select>
+
+  <button onclick="hesapla()">HESAPLA</button>
+
+  <div class="result" id="sonuc"></div>
+</div>
+
+<script>
+function hesapla() {
+
+  let kilo = parseFloat(document.getElementById("kilo").value);
+  let boy = parseFloat(document.getElementById("boy").value);
+  let yas = parseFloat(document.getElementById("yas").value);
+  let hedef = document.getElementById("hedef").value;
+
+  if (!kilo || !boy || !yas) {
+    alert("Lütfen tüm alanları doldur");
+    return;
+  }
+
+  // 🔥 Kalori
+  let bmr = 10*kilo + 6.25*boy - 5*yas + 5;
+  let kalori = bmr;
+
+  if (hedef === "ver") kalori -= 400;
+  if (hedef === "al") kalori += 300;
+
+  // 🍗 Makrolar
+  let protein = kilo * 1.8;
+  let yag = kilo * 0.8;
+  let karb = (kalori - (protein*4 + yag*9)) / 4;
+
+  // 💧 Su
+  let su = kilo * 35;
+
+  // 💬 Motivasyon
+  let mesaj = "";
+  if (hedef === "ver") mesaj = "Yağ yakım modundasın, devam et!";
+  if (hedef === "koru") mesaj = "Formunu koruyorsun, iyi gidiyorsun!";
+  if (hedef === "al") mesaj = "Kas inşaa modundasın, güçleniyorsun!";
+
+  document.getElementById("sonuc").innerHTML = `
+    <div class="card">🔥 Kalori: <b>${Math.round(kalori)} kcal</b></div>
+    <div class="card">🍗 Protein: <b>${Math.round(protein)} g</b></div>
+    <div class="card">🍚 Karbonhidrat: <b>${Math.round(karb)} g</b></div>
+    <div class="card">🥑 Yağ: <b>${Math.round(yag)} g</b></div>
+    <div class="card">💧 Su: <b>${(su/1000).toFixed(1)} L</b></div>
+    <div class="card small">Hedef: ${hedef.toUpperCase()}</div>
+
+    <div class="card" style="border-left-color:#f59e0b;">
+      💪 <b>Motivasyon:</b><br>
+      ${mesaj}
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
